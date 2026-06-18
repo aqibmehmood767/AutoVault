@@ -5,6 +5,7 @@ import com.autovault.entity.Dealer;
 import com.autovault.entity.Vehicle;
 import com.autovault.enums.SubscriptionType;
 import com.autovault.enums.VehicleStatus;
+import com.autovault.exception.ForbiddenException;
 import com.autovault.repository.DealerRepository;
 import com.autovault.repository.VehicleRepository;
 import org.springframework.data.domain.Page;
@@ -54,7 +55,7 @@ public class VehicleService {
                 repo.findByIdAndTenantId(id, tenant);
 
         if (optionalVehicle.isEmpty()) {
-            throw new RuntimeException("Vehicle not found or forbidden");
+            throw new ForbiddenException("Access denied or vehicle not found");
         }
 
         return optionalVehicle.get();
@@ -88,7 +89,7 @@ public class VehicleService {
                 repo.findByIdAndTenantId(id, tenant);
 
         if (optionalVehicle.isEmpty()) {
-            throw new RuntimeException("Vehicle not found or forbidden");
+            throw new ForbiddenException("Access denied or vehicle not found");
         }
 
         Vehicle existing = optionalVehicle.get();
